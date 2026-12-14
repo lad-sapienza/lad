@@ -1,0 +1,128 @@
+---
+title: "Dal CMCL a Zotero: la nuova vita della bibliografia copta di Tito Orlandi"
+author: Julian Bogdani
+date: 2026-12-09
+licenza: CC BY 4.0 International
+livello: medio
+img: cmcl-zotero.webp
+inhome: true
+tags: [Zotero, Bibliografia, Legacy data, Migrazione dati, Studi copti, CMCL, PAThs, Claude, Intelligenza artificiale]
+description: "La bibliografia del Corpus dei Manoscritti Copti Letterari (CMCL), raccolta da Tito Orlandi in decenni di lavoro, è passata in una libreria Zotero pubblica, quella del progetto ERC PAThs diretto da Paola Buzi. Il LAD ha curato la migrazione con l'aiuto di Claude, un assistente basato su intelligenza artificiale. Raccontiamo come è andata, chi ha fatto cosa e che cosa insegna questo passaggio sul recupero dei dati storici."
+---
+
+Ci sono banche dati che sono anche un pezzo di storia della disciplina. La bibliografia del [**CMCL**](http://www.cmcl.it/), il *Corpus dei Manoscritti Copti Letterari* creato da **Tito Orlandi**, è una di queste: quasi undicimila voci raccolte, classificate e annotate nel corso di decenni da uno dei padri dell'informatica umanistica.
+
+In autunno il LAD ha curato il trasferimento di questa bibliografia in una **libreria Zotero di gruppo**: quella di [**PAThs**](https://atlas.paths-erc.eu/), il progetto diretto da **Paola Buzi** che del CMCL è erede ed estensione. Prima la bibliografia era consultabile solo con un accesso riservato; oggi è [pubblica e consultabile da chiunque](https://www.zotero.org/groups/2189557/erc-paths/library), e il gruppo di PAThs la rivede e la corregge di continuo.
+
+Questo articolo non è una guida. Serve a **documentare il passaggio**: che cosa c'era prima, che cosa c'è ora e quali scelte stanno nel mezzo. Racconta anche il *modo* in cui il lavoro è stato fatto. Gran parte del lavoro materiale l'ha svolto **Claude**, un assistente basato su intelligenza artificiale. Erano invece umane la necessità, l'idea, la scelta fra i possibili percorsi e la validazione finale. Ci sembra un caso utile per chi si trova, prima o poi, a dover salvare dati ereditati da sistemi di un'altra epoca.
+
+## In breve
+
+- **10.695 record** bibliografici estratti dal CMCL, trasformati in **10.902 item Zotero** strutturati (autore, titolo, rivista, volume, pagine…).
+- La **classificazione per soggetto** di Orlandi è conservata nei tag, sia come percorso completo sia come singole voci.
+- Le **annotazioni personali** di Orlandi diventano note collegate a ciascun item, trascritte alla lettera.
+- Ogni item porta con sé il **testo originale** del CMCL e un **rapporto di controllo** che elenca problemi, dubbi e correzioni. Nessuna modifica è silenziosa.
+- Un **livello di confidenza** (alta, media, bassa) indica da dove cominciare la revisione umana.
+- **Divisione del lavoro:** le persone hanno deciso che cosa fare e hanno verificato il risultato; Claude ha esplorato il sito, scritto e fatto girare il codice e strutturato i record.
+
+## Una bibliografia stratificata
+
+La bibliografia del CMCL è organizzata per soggetto: dieci grandi temi (*Generalia*, *Manoscritti*, *Bibbia*, *Letteratura*, *Agiografia*, *Apocrypha*, *Gnosticismo*, *Linguistica*, *Storia*, *Archeologia*), suddivisi in sotto-temi e poi in voci più specifiche. È un'organizzazione pensata per un lettore: si sceglie un tema, si apre l'elenco delle voci, se ne seleziona una e si leggono i titoli che vi appartengono.
+
+![La navigazione della bibliografia nel CMCL: i macro-temi e, per ciascun sotto-tema, l'elenco a tendina delle voci.](/blog/it/migrazione-bibliografia-cmcl-zotero/cmcl-navigazione.webp)
+
+Come ogni strumento che vive a lungo, il CMCL porta i segni del tempo, ed è naturale che sia così. Le voci sono state inserite in anni diversi, con convenzioni diverse e attraverso sistemi diversi. La grande maggioranza segue uno stile di citazione proprio del CMCL; una piccola parte, circa il 3%, riprende invece il formato delle schede di biblioteca. In molti titoli mancano gli accenti, segno probabilmente di tastiere e sistemi di altre epoche. Circa duecento voci, meno del 2%, contengono caratteri alterati da vecchie conversioni di codifica. Accanto ai dati bibliografici c'è poi uno strato prezioso: le **note personali** di Orlandi (oltre 1.400 voci hanno un «NB:»), con commenti, collocazioni in biblioteca e rimandi interni ad altre voci.
+
+Niente di tutto questo è un difetto. Sono le normali stratificazioni di un'applicazione cresciuta per decenni, e vanno trattate con lo stesso rispetto che si riserva a una stratigrafia: si documentano prima di intervenire.
+
+![Una pagina di risultati del CMCL: le voci bibliografiche, ciascuna con il proprio identificativo, e le note di Orlandi.](/blog/it/migrazione-bibliografia-cmcl-zotero/cmcl-risultati.webp)
+
+## Perché Zotero
+
+PAThs (*Tracking Papyrus and Parchment Paths*, ERC Advanced Grant 2015) studia la geografia della produzione letteraria copta e ha raccolto l'eredità del CMCL. Per una bibliografia che deve restare viva serviva un luogo condiviso, aperto e capace di durare. [Zotero](https://www.zotero.org/) offre tutto questo: è gratuito e open source, è uno standard di fatto nel mondo accademico, consente a un gruppo di lavorare insieme sulla stessa libreria e ha un'API documentata. Soprattutto, una volta lì, i dati possono essere **corretti e arricchiti** da chi li usa ogni giorno.
+
+Fin dall'inizio era chiaro che non bastava «copiare» la bibliografia. Bisognava trasformare ogni voce, nata come testo libero, in un record strutturato, senza perdere né la classificazione né le note.
+
+## Chi ha fatto cosa
+
+Vale la pena dirlo subito, perché è il punto che più ci interessa documentare.
+
+**Le persone** hanno stabilito che il lavoro andava fatto e verso dove doveva andare. A ogni bivio hanno scelto fra le alternative: come estrarre i dati, che formato usare, come trattare le note, le abbreviazioni e i dati mancanti, come scrivere in Zotero. Hanno controllato a mano un campione prima di estendere il trattamento a tutto il corpus, e hanno verificato l'import in Zotero prima di procedere.
+
+**Claude** ha fatto il lavoro materiale. Ha esplorato il sito, ha proposto le alternative con i loro pro e contro, ha scritto ed eseguito il codice di estrazione e conversione e ha strutturato i record uno per uno, motivando ogni scelta dubbia. Ha anche tenuto un **diario tecnico** dettagliato dell'operazione, da cui nasce questo articolo. Ha lavorato nel browser integrato dell'app di Claude e sui file del computer del laboratorio; nella fase più lunga, tre sessioni hanno lavorato in parallelo seguendo un protocollo di convenzioni scritto e condiviso.
+
+Il lavoro si è svolto in tre tappe, nel giro di una settimana di settembre 2026.
+
+## Prima tappa: raccogliere tutto
+
+Il CMCL è stato pensato per la consultazione, non per l'esportazione: non esiste un «scarica tutto». L'unico modo per avere l'intera bibliografia era interrogare una per una tutte le combinazioni di tema, sotto-tema e voce: **1.715 interrogazioni**.
+
+Prima di lanciarle è stata posta una domanda semplice ma decisiva: *una voce bibliografica compare in un solo punto della classificazione o in più punti?* Il controllo su alcuni campioni ha dato una risposta netta, poi confermata sull'intero corpus. Il **40% dei record** compare in più di una voce, e un'opera collettiva arriva a comparire in 56. Questo ha fissato il formato del risultato: non un albero di temi, ma un elenco di record, ciascuno con tutte le posizioni che occupa nella classificazione.
+
+Fra le soluzioni proposte da Claude per la raccolta è stata scelta la più rapida che restasse comunque dentro una normale sessione di consultazione: invece di simulare 1.715 clic, il browser interrogava direttamente il sito. Ogni gruppo di risultati veniva salvato subito su disco. Quando la sessione si è interrotta a metà, il lavoro è ripartito dal punto in cui si era fermato, senza perdere né ripetere nulla.
+
+Durante la raccolta è emersa un'anomalia istruttiva. Sei voci della classificazione, tutte con un apostrofo nel nome (per esempio *Nag' El-Hagar*), restituivano un elenco enorme e del tutto scollegato dalla voce richiesta. È un piccolo inciampo del software di interrogazione, di quelli che un uso quotidiano non fa mai notare. Lo ha rivelato solo un controllo di coerenza sulle dimensioni delle risposte. Invece di inquinare i dati, quelle sei voci sono state escluse e documentate: i loro titoli sono quasi certamente presenti anche sotto altre voci, ma l'associazione a quelle sei posizioni della classificazione manca.
+
+Il risultato di questa prima tappa: **10.695 record unici** da 1.709 voci su 1.715.
+
+## Seconda tappa: dal testo ai campi
+
+Ogni record era un paragrafo di testo, con il corsivo per i titoli e poco altro. Per Zotero serve invece sapere chi è l'autore, qual è il titolo, quale la rivista, il volume, le pagine. Non è un'operazione meccanica: è un lavoro di interpretazione, simile a quello che fa un bibliotecario davanti a una scheda scritta a mano.
+
+Prima di affrontare undicimila record, Claude ne ha strutturati **trenta**, scelti apposta per coprire tutta la varietà del corpus, assegnando a ciascuno un livello di confidenza. Su quel campione le persone hanno discusso e fissato le regole che valgono per tutto il resto:
+
+- **Le abbreviazioni restano come sono.** Sigle di riviste e collane (*ROC*, *BSAC*, *AB*…) non vengono sciolte automaticamente: l'elenco delle sigle trovate, oltre 500, sarà risolto da persone competenti.
+- **Ciò che la fonte non sa non coincide con ciò che la fonte non dice.** Dove il CMCL segnala esplicitamente un dato ignoto (per esempio con `***` al posto delle pagine), il campo riceve un `?`. Dove semplicemente non ne parla, il campo resta vuoto.
+- **Le note di Orlandi sono intoccabili.** Diventano una nota collegata all'item, intitolata «Note by T. Orlandi», trascritta alla lettera, refusi compresi.
+- **Ogni correzione è dichiarata.** Ogni item ha una seconda nota, il «QA report», che riporta il testo originale del CMCL e l'elenco di tutto ciò che è stato interpretato, corretto o lasciato in dubbio: un accento ripristinato, un nome normalizzato, un confine incerto fra autore e titolo.
+- **I doppioni si segnalano, non si fondono.** Le voci quasi uguali sono numerose; vengono segnalate in entrambe le note, e la decisione resta a chi conosce la materia.
+- **La classificazione di Orlandi diventa un sistema di tag doppio.** C'è il percorso completo (per esempio `Storia > Storia Nubia-Teologia > Teologia`), che riproduce la navigazione originale, e ci sono i singoli pezzi (`Storia`, `Teologia`…), che permettono ricerche trasversali. A questi si aggiungono un tag di provenienza, il livello di confidenza e l'identificativo originale del CMCL.
+
+![Un item nella libreria Zotero di PAThs: i campi strutturati e i tag che riproducono la classificazione del CMCL.](/blog/it/migrazione-bibliografia-cmcl-zotero/zotero-item.webp)
+
+![La nota «QA report» di un item: in alto il testo originale del CMCL, sotto l'elenco delle osservazioni e delle correzioni.](/blog/it/migrazione-bibliografia-cmcl-zotero/zotero-nota-qa.webp)
+
+Validate le regole, il trattamento è stato esteso a tutto il corpus: 214 blocchi da 50 record, con un documento di convenzioni scritto come unica fonte di verità per tutte le sessioni di lavoro. È seguita una passata di **consolidamento** su tutto l'insieme, per uniformare lo stesso volume citato in modi diversi, segnalare le varianti dello stesso nome d'autore e verificare che ogni doppione fosse segnalato da entrambe le parti.
+
+Il risultato: **10.902 item**. Sono più dei record perché alcune voci citavano più parti di un'opera, uscite in anni diversi, e sono state divise in item collegati. Per tipo: 4.911 articoli, 2.866 capitoli o contributi in volume, 2.750 monografie e poi voci di enciclopedia, tesi, siti web. Per confidenza: **9.169 alta, 1.665 media, 68 bassa**.
+
+## Terza tappa: entrare in Zotero
+
+Per scrivere in Zotero c'erano due strade: inviare gli item uno per uno via rete, attraverso l'API, oppure preparare dei file da importare nel programma e lasciare che la normale sincronizzazione di Zotero li portasse nella libreria di gruppo. La seconda è più semplice e più robusta, ed è stata provata sul campione dei trenta record.
+
+La prova è andata bene su quasi tutto: item, note e tag erano al loro posto. Non c'era invece nessuna **relazione** fra gli item, cioè i rimandi interni del CMCL («vedi anche #2336»). Claude ha letto il codice sorgente di Zotero e ha trovato la causa: la parte del programma che dovrebbe creare queste relazioni durante l'import è disattivata. Non dipendeva quindi dai nostri file. La soluzione è stata ibrida: i file per tutti gli item, poi una seconda passata via API solo per le relazioni, agganciando gli item tramite il tag con l'identificativo originale.
+
+La stessa prova ha mostrato altri due problemi, notati guardando il risultato in Zotero: il testo originale non compariva nella nota di controllo, e gli a capo delle note andavano persi. Sono stati entrambi corretti prima dell'import vero. È un buon esempio di quanto conti un occhio umano sul risultato reale, oltre ai controlli automatici.
+
+Prima dell'import definitivo il corpus è stato verificato in tre modi: un controllo automatico di ogni item contro i campi che Zotero ammette per ciascun tipo, una simulazione dell'import su tutti i 10.902 item e un piccolo file di prova con un esempio di ogni tipo di record. Poi sono stati importati gli undici blocchi da mille item, è seguita la sincronizzazione con la libreria di PAThs e infine sono state aggiunte le relazioni.
+
+## Che cosa resta, e che cosa abbiamo imparato
+
+La bibliografia è ora [online e pubblica](https://www.zotero.org/groups/2189557/erc-paths/library), e il gruppo di PAThs la sta sistemando. Le note di controllo e i livelli di confidenza servono proprio a questo: dicono da dove cominciare (dai 68 item a bassa confidenza, poi dai 1.665 a confidenza media) e, item per item, che cosa guardare. Le varianti dei nomi d'autore e le sigle da sciogliere sono raccolte in elenchi a parte.
+
+Dal punto di vista del recupero di dati storici, alcune lezioni ci sembrano generalizzabili:
+
+1. **Verificare la struttura prima di scegliere il formato.** La domanda «una voce sta in un posto o in tanti?» ha cambiato tutto quello che è venuto dopo. Va posta ai dati, non risolta per intuito.
+2. **Conservare l'originale accanto al dato interpretato.** Ogni item porta con sé il testo da cui è stato ricavato, così chiunque può controllare in qualsiasi momento.
+3. **Distinguere il silenzio della fonte dalla sua incertezza.** Un campo vuoto e un `?` dicono cose diverse.
+4. **Segnalare invece di correggere in silenzio, e non fondere.** Le decisioni irreversibili spettano a chi conosce la materia.
+5. **Preservare l'organizzazione intellettuale.** La classificazione di Orlandi è essa stessa un'opera: nei tag rimane leggibile e utilizzabile.
+
+E sull'intelligenza artificiale? Il cambiamento più evidente è di **scala**. Strutturare a mano undicimila voci eterogenee, con questo livello di documentazione, sarebbe stato difficilmente sostenibile per un piccolo laboratorio. Ma l'assistente non ha sostituito il giudizio: le scelte sono state umane, e ogni item ha la sua nota di controllo proprio perché l'interpretazione può sbagliare. Gli errori ci sono stati e li abbiamo documentati. Due volte, durante la raccolta, un elemento si è perso in una lunga copia di valori, e lo ha rivelato il confronto finale con l'elenco completo. Una prima versione del convertitore avrebbe fatto sparire in silenzio i traduttori e gli autori dei volumi: lo ha intercettato il controllo contro lo schema reale di Zotero. Errori del genere si possono intercettare solo se il lavoro è costruito, fin dall'inizio, per essere verificabile.
+
+## Note tecniche
+
+Per chi vuole qualche dettaglio in più:
+
+- **Raccolta.** Le interrogazioni sono state eseguite con `fetch()` dall'interno della pagina autenticata, quindi con gli stessi cookie della sessione del browser. L'HTML dei risultati è stato ripulito con il `DOMParser` del browser, che ripara da sé i tag malformati. Ogni gruppo di risultati veniva scritto in un file numerato, che faceva da checkpoint.
+- **Formato intermedio.** Prima di toccare Zotero tutti i record sono stati prodotti come JSON nella forma degli item dell'API di Zotero (`itemType`, `creators`, campi per tipo, `tags`, note figlie), così da poterli rivedere e validare.
+- **Import.** I file Zotero RDF sono stati generati a partire dal codice dei translator ufficiali (`RDF.js`, `Zotero RDF.js`), e non per tentativi. La simulazione dell'import è una porta in Python della logica di lettura di quei translator.
+- **Relazioni.** Nel client di Zotero (`translate_item.js`, funzione `_handleRelated`) il codice che trasforma i `dc:relation` importati in relazioni vere è commentato. Il problema è noto agli sviluppatori: con l'import asincrono gli item arrivano uno alla volta, mentre per salvare una relazione devono esistere entrambi. Le relazioni sono state quindi scritte con la Web API v3, cercando gli item per tag (`cmcl-id:…`).
+
+## Ringraziamenti
+
+Il primo grazie va a **Tito Orlandi**, per la generosità con cui ha messo a disposizione il frutto di una vita di lavoro. Il secondo a **Paola Buzi**, per la sensibilità verso questo patrimonio e per aver voluto che trovasse una nuova casa dentro PAThs. E a Marta Addessi e al resto del gruppo di PAThs, che ogni giorno lo rendono migliore.
+
+- CMCL: [www.cmcl.it](http://www.cmcl.it/)
+- PAThs: [atlas.paths-erc.eu](https://atlas.paths-erc.eu/)
+- La libreria Zotero di PAThs: [zotero.org/groups/2189557/erc-paths](https://www.zotero.org/groups/2189557/erc-paths/library)

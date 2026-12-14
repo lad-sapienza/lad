@@ -1,0 +1,128 @@
+---
+title: "From CMCL to Zotero: a new life for Tito Orlandi's Coptic bibliography"
+author: Julian Bogdani
+date: 2026-12-09
+licenza: CC BY 4.0 International
+livello: medio
+img: cmcl-zotero.webp
+inhome: true
+tags: [Zotero, Bibliography, Legacy data, Data migration, Coptic studies, CMCL, PAThs, Claude, Artificial intelligence]
+description: "The bibliography of the Corpus dei Manoscritti Copti Letterari (CMCL), gathered by Tito Orlandi over decades of work, has moved into a public Zotero library: that of the ERC project PAThs, directed by Paola Buzi. The LAD carried out the migration with the help of Claude, an AI assistant. We describe how it went, who did what, and what this transition teaches about rescuing legacy data."
+---
+
+Some databases are also a piece of the history of their discipline. The bibliography of the [**CMCL**](http://www.cmcl.it/), the *Corpus dei Manoscritti Copti Letterari* created by **Tito Orlandi**, is one of them: almost eleven thousand entries gathered, classified and annotated over decades by one of the founding figures of the digital humanities.
+
+This autumn the LAD moved this bibliography into a **Zotero group library**: that of [**PAThs**](https://atlas.paths-erc.eu/), the project directed by **Paola Buzi** that is both the heir and the extension of the CMCL. The bibliography used to be available only with restricted access; it is now [public and open to anyone](https://www.zotero.org/groups/2189557/erc-paths/library), and the PAThs team is reviewing and correcting it all the time.
+
+This article is not a guide. Its purpose is to **document the transition**: what there was before, what there is now and which choices lie in between. It also describes *how* the work was done. Most of the hands-on work was carried out by **Claude**, an AI assistant. The need, the idea, the choice between possible paths and the final validation were human. We think it is a useful case for anyone who sooner or later has to rescue data inherited from systems of another era.
+
+## In short
+
+- **10,695 bibliographic records** extracted from the CMCL and turned into **10,902 structured Zotero items** (author, title, journal, volume, pages…).
+- Orlandi's **subject classification** is preserved in the tags, both as full paths and as single terms.
+- Orlandi's **personal annotations** become notes attached to each item, transcribed verbatim.
+- Every item carries the **original CMCL text** and a **review report** listing problems, doubts and corrections. No change is silent.
+- A **confidence level** (high, medium, low) shows where human review should start.
+- **Division of labour:** people decided what to do and checked the result; Claude explored the site, wrote and ran the code and structured the records.
+
+## A layered bibliography
+
+The CMCL bibliography is organised by subject: ten broad themes (*Generalia*, *Manoscritti*, *Bibbia*, *Letteratura*, *Agiografia*, *Apocrypha*, *Gnosticismo*, *Linguistica*, *Storia*, *Archeologia*), divided into sub-themes and then into more specific headings. It is an organisation designed for a reader: you pick a theme, open the list of headings, select one and read the titles that belong to it.
+
+![Browsing the CMCL bibliography: the main themes and, for each sub-theme, the drop-down list of headings.](/blog/it/migrazione-bibliografia-cmcl-zotero/cmcl-navigazione.webp)
+
+Like every tool that lives a long life, the CMCL bears the marks of time, and that is only natural. Entries were added in different years, with different conventions and through different systems. Most follow a citation style of the CMCL's own; a small share, about 3%, follows the format of library catalogue records instead. Many titles lack their accents, probably a trace of the keyboards and systems of other eras. About two hundred entries, under 2%, contain characters damaged by old encoding conversions. Alongside the bibliographic data there is a precious layer: Orlandi's **personal notes** (more than 1,400 entries have an "NB:"), with comments, library shelf marks and internal cross-references to other entries.
+
+None of this is a flaw. These are the normal layers of an application that grew over decades, and they deserve the same respect we give a stratigraphic sequence: you record them before you intervene.
+
+![A results page of the CMCL: the bibliographic entries, each with its own identifier, and Orlandi's notes.](/blog/it/migrazione-bibliografia-cmcl-zotero/cmcl-risultati.webp)
+
+## Why Zotero
+
+PAThs (*Tracking Papyrus and Parchment Paths*, ERC Advanced Grant 2015) studies the geography of Coptic literary production and has taken up the legacy of the CMCL. A bibliography that has to stay alive needed a shared, open and durable home. [Zotero](https://www.zotero.org/) offers all this: it is free and open source, a de facto standard in academia, it lets a team work together on the same library and it has a documented API. Above all, once the data are there, they can be **corrected and enriched** by the people who use them every day.
+
+From the start it was clear that simply "copying" the bibliography would not be enough. Every entry, born as free text, had to become a structured record, without losing either the classification or the notes.
+
+## Who did what
+
+This is worth saying right away, because it is the point we most want to document.
+
+**People** established that the work had to be done and where it should lead. At every fork they chose between the alternatives: how to extract the data, which format to use, how to handle notes, abbreviations and missing data, how to write into Zotero. They checked a sample by hand before the treatment was extended to the whole corpus, and they verified the import into Zotero before going further.
+
+**Claude** did the hands-on work. It explored the site, proposed the alternatives with their pros and cons, wrote and ran the extraction and conversion code, and structured the records one by one, giving reasons for every doubtful choice. It also kept a detailed **technical diary** of the operation, which this article is based on. It worked in the built-in browser of the Claude app and on files on the lab's computer; in the longest phase, three sessions worked in parallel following a written, shared protocol of conventions.
+
+The work took place in three stages, within a week in September 2026.
+
+## Stage one: collecting everything
+
+The CMCL was built for consultation, not for export: there is no "download all". The only way to get the whole bibliography was to query every combination of theme, sub-theme and heading, one at a time: **1,715 queries**.
+
+Before running them, we asked a simple but decisive question: *does a bibliographic entry appear in a single place in the classification, or in several?* Checking a few samples gave a clear answer, later confirmed on the whole corpus. **40% of the records** appear under more than one heading, and one collective work appears under 56. This settled the format of the result: not a tree of themes, but a list of records, each with every position it holds in the classification.
+
+Of the approaches Claude proposed for the collection, we chose the fastest one that still stayed within an ordinary browsing session: instead of simulating 1,715 clicks, the browser queried the site directly. Every group of results was saved to disk at once. When the session was interrupted halfway, the work resumed where it had stopped, with nothing lost and nothing repeated.
+
+The collection brought an instructive anomaly to light. Six headings of the classification, all with an apostrophe in their name (for instance *Nag' El-Hagar*), returned a huge list entirely unrelated to the heading requested. It is a small glitch in the query software, the kind that everyday use never reveals. Only a consistency check on the size of the responses exposed it. Rather than pollute the data, those six headings were excluded and documented: their titles are almost certainly present under other headings too, but their link to those six positions in the classification is missing.
+
+The outcome of this first stage: **10,695 unique records** from 1,709 of the 1,715 headings.
+
+## Stage two: from text to fields
+
+Each record was a paragraph of text, with italics for titles and little else. Zotero needs to know who the author is, what the title is, which journal, volume and pages. This is not a mechanical task: it is interpretation, much like what a librarian does with a handwritten catalogue card.
+
+Before tackling eleven thousand records, Claude structured **thirty**, chosen on purpose to cover the full variety of the corpus, and gave each one a confidence level. On that sample the people involved discussed and set the rules that apply to everything else:
+
+- **Abbreviations stay as they are.** Journal and series sigla (*ROC*, *BSAC*, *AB*…) are not expanded automatically: the list of sigla found, over 500, will be resolved by people who know the field.
+- **What the source does not know is not the same as what the source does not say.** Where the CMCL explicitly marks a datum as unknown (for instance with `***` in place of the pages), the field gets a `?`. Where it simply says nothing, the field stays empty.
+- **Orlandi's notes are untouchable.** They become a note attached to the item, titled "Note by T. Orlandi", transcribed verbatim, typos included.
+- **Every correction is declared.** Each item has a second note, the "QA report", which gives the original CMCL text and a list of everything that was interpreted, corrected or left in doubt: a restored accent, a normalised name, an uncertain boundary between author and title.
+- **Duplicates are flagged, not merged.** Near-identical entries are common; they are flagged in both notes, and the decision is left to those who know the subject.
+- **Orlandi's classification becomes a two-way tag system.** There is the full path (for instance `Storia > Storia Nubia-Teologia > Teologia`), which reproduces the original navigation, and there are the single terms (`Storia`, `Teologia`…), which allow cross-cutting searches. These are joined by a provenance tag, the confidence level and the original CMCL identifier.
+
+![An item in the PAThs Zotero library: the structured fields and the tags that reproduce the CMCL classification.](/blog/it/migrazione-bibliografia-cmcl-zotero/zotero-item.webp)
+
+![The "QA report" note of an item: the original CMCL text at the top, the list of remarks and corrections below.](/blog/it/migrazione-bibliografia-cmcl-zotero/zotero-nota-qa.webp)
+
+Once the rules had been validated, the treatment was extended to the whole corpus: 214 blocks of 50 records, with a written document of conventions as the single source of truth for every working session. A **consolidation** pass over the whole set followed, to make the same volume consistent when it was cited in different ways, to flag variants of the same author's name and to check that every duplicate was flagged on both sides.
+
+The result: **10,902 items**. There are more items than records because some entries cited several parts of a work published in different years, and these were split into linked items. By type: 4,911 journal articles, 2,866 chapters or contributions to volumes, 2,750 monographs, and then encyclopaedia entries, theses and websites. By confidence: **9,169 high, 1,665 medium, 68 low**.
+
+## Stage three: into Zotero
+
+There were two ways to write into Zotero: send the items one by one over the network through the API, or prepare files to import into the desktop program and let Zotero's normal synchronisation carry them into the group library. The second is simpler and sturdier, and it was tested on the sample of thirty records.
+
+The test went well for almost everything: items, notes and tags were in place. There were, however, no **relations** between items, that is, the CMCL's internal cross-references ("see also #2336"). Claude read Zotero's source code and found the cause: the part of the program that should create these relations during import is switched off. So it had nothing to do with our files. The solution was a hybrid: files for all the items, then a second pass through the API for the relations alone, matching items through the tag that holds the original identifier.
+
+The same test revealed two more problems, spotted by looking at the result in Zotero: the original text did not appear in the review note, and line breaks in the notes were lost. Both were fixed before the real import. It is a good example of how much a human eye on the actual result matters, on top of automatic checks.
+
+Before the final import, the corpus was checked in three ways: an automatic check of every item against the fields Zotero accepts for each item type, a simulation of the import on all 10,902 items, and a small test file with one example of every kind of record. Then the eleven blocks of a thousand items were imported, synchronisation with the PAThs library followed and, last, the relations were added.
+
+## What remains, and what we learned
+
+The bibliography is now [online and public](https://www.zotero.org/groups/2189557/erc-paths/library), and the PAThs team is working through it. The review notes and confidence levels exist precisely for this: they say where to start (with the 68 low-confidence items, then the 1,665 medium-confidence ones) and, item by item, what to look at. Author-name variants and sigla still to be resolved are collected in separate lists.
+
+From the point of view of rescuing legacy data, a few lessons seem to us to apply more widely:
+
+1. **Check the structure before choosing the format.** The question "is an entry in one place or in many?" changed everything that came after. Put it to the data; do not settle it by intuition.
+2. **Keep the original next to the interpreted data.** Every item carries the text it was derived from, so anyone can check at any time.
+3. **Tell the source's silence apart from its uncertainty.** An empty field and a `?` say different things.
+4. **Flag instead of silently correcting, and do not merge.** Irreversible decisions belong to those who know the subject.
+5. **Preserve the intellectual organisation.** Orlandi's classification is a work in its own right: in the tags it remains readable and usable.
+
+And artificial intelligence? The most visible change is one of **scale**. Structuring eleven thousand heterogeneous entries by hand, with this level of documentation, would hardly have been sustainable for a small lab. But the assistant did not replace judgement: the choices were human, and every item has its review note precisely because interpretation can be wrong. There were mistakes, and we documented them. Twice during the collection an element was lost while copying a long list of values; the final comparison with the complete list revealed it. An early version of the converter would have silently dropped translators and the authors of host volumes; the check against Zotero's real schema caught it. Mistakes like these can only be caught if the work is built, from the start, to be verifiable.
+
+## Technical notes
+
+For those who want a little more detail:
+
+- **Collection.** Queries were run with `fetch()` from inside the authenticated page, and so with the browser session's own cookies. The results' HTML was cleaned with the browser's `DOMParser`, which repairs malformed tags by itself. Every group of results was written to a numbered file that served as a checkpoint.
+- **Intermediate format.** Before touching Zotero, all records were produced as JSON in the shape of Zotero API items (`itemType`, `creators`, type-specific fields, `tags`, child notes), so that they could be reviewed and validated.
+- **Import.** The Zotero RDF files were generated from the code of the official translators (`RDF.js`, `Zotero RDF.js`), not by trial and error. The import simulation is a Python port of those translators' reading logic.
+- **Relations.** In the Zotero client (`translate_item.js`, function `_handleRelated`) the code that turns imported `dc:relation` statements into real relations is commented out. The developers know about it: with asynchronous import, items arrive one at a time, while saving a relation requires both items to exist. The relations were therefore written through the Web API v3, finding items by tag (`cmcl-id:…`).
+
+## Acknowledgements
+
+Our first thanks go to **Tito Orlandi**, for the generosity with which he made the fruit of a lifetime's work available. Our second to **Paola Buzi**, for her care for this heritage and for wanting it to find a new home within PAThs. And to Marta Addessi and the rest of the PAThs team, who make it better every day.
+
+- CMCL: [www.cmcl.it](http://www.cmcl.it/)
+- PAThs: [atlas.paths-erc.eu](https://atlas.paths-erc.eu/)
+- The PAThs Zotero library: [zotero.org/groups/2189557/erc-paths](https://www.zotero.org/groups/2189557/erc-paths/library)
