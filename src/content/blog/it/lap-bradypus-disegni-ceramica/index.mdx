@@ -48,6 +48,8 @@ Tre regole rendono l'importazione ripetibile e sicura:
 2. **Ripetere l'importazione non cambia nulla**, e il risultato non dipende dall'ordine con cui si importano le stagioni: un disegno più vecchio non sostituisce mai uno più recente, e un database privo di una foto non toglie quella già presente.
 3. **Un disegno senza scheda non si perde**: resta in attesa. Per ognuno si può lasciarlo lì, creare la scheda, indicare il numero di una scheda esistente o scartarlo; i refusi nelle sigle (separatori, maiuscole, zeri iniziali) vengono segnalati con un suggerimento, ma mai applicati da soli. L'importazione è tutto o niente: se un disegno non può essere scritto, non cambia nulla.
 
+Un pezzo si disegna talvolta più volte, per migliorare il disegno. Per questo, nelle impostazioni della tabella, si può attivare (di default è spenta) l'opzione **un disegno rifatto sostituisce il precedente**: con la stessa sigla, identica compreso il suffisso, vale il disegno con la data di creazione più recente. Gli altri non vengono cancellati: restano con dati e foto, sono nascosti e compaiono nella scheda sotto «Versioni precedenti». Il risultato è ricalcolato a ogni importazione, quindi non dipende dall'ordine, e correggendo una sigla il disegno torna in primo piano. Sigle diverse (`X-D1`, `X-D2`) sono sempre disegni diversi.
+
 Dal punto di vista della sicurezza, lo zip è trattato come un file non fidato: si legge solo il formato JSON (mai quello binario *pickle* di Python, che può eseguire codice) e nessun file viene estratto usando i nomi contenuti nell'archivio.
 
 ## Il disegno nella scheda

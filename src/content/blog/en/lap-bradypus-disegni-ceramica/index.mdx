@@ -48,6 +48,8 @@ Three rules make the import repeatable and safe:
 2. **Repeating an import changes nothing**, and the result does not depend on the order in which seasons are imported: an older drawing never replaces a newer one, and a database that lacks a photo does not remove the one already stored.
 3. **A drawing with no record is not lost**: it waits. For each one you can leave it there, create the record, give the number of an existing record or skip it; misspelt labels (separators, case, leading zeros) are reported with a suggestion, but never applied on their own. The import is all or nothing: if one drawing cannot be written, nothing changes.
 
+A piece is sometimes drawn more than once, to improve the drawing. So the table settings offer an option, off by default, **a drawing made again replaces the earlier one**: with the same label, exactly, suffix included, the drawing with the latest creation date is the current one. The others are not deleted: they keep their data and photos, are hidden, and appear in the record under "Previous versions". The result is computed again at every import, so it does not depend on the order, and correcting a label brings the drawing back. Different labels (`X-D1`, `X-D2`) are always different drawings.
+
 On the security side, the zip is treated as an untrusted file: only the JSON format is read (never Python's binary *pickle*, which can run code) and no file is extracted using the names inside the archive.
 
 ## The drawing in the record
