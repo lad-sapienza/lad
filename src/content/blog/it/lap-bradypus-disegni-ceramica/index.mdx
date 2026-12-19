@@ -1,0 +1,108 @@
+---
+title: "Dal profilometro al database: i disegni del Laser Aided Profiler in BraDypUS 5.37"
+author: Julian Bogdani
+licenza: CC BY 4.0 International
+tags: [BraDypUS, LAP, Laser Aided Profiler, ceramica, disegno archeologico, SVG, database, archeologia, open source]
+img: lap-bradypus-disegni-ceramica.webp
+date: 2026-12-19
+draft: false
+inhome: true
+description: "BraDypUS 5.37 introduce il plugin LAP: importa i disegni della ceramica fatti con il Laser Aided Profiler, li collega alle schede dei reperti, li ridisegna in SVG con uno stile grafico configurabile, prepara i fogli per comporre le tavole e li riesporta per il LAP. Raccontiamo perché lo abbiamo fatto, come funziona, cosa è stato ricostruito e cosa non fa."
+---
+
+Chi disegna la ceramica con il [Laser Aided Profiler](https://www.laseraidedprofiler.com) (LAP), lo strumento ideato da Vladimír Držík e Peter Demján, conosce il momento in cui il lavoro al banco finisce e comincia quello al computer: centinaia di profili, ciascuno con la sua foto, la sua sigla e il suo diametro, da portare nel database di scavo. Per anni, da noi, quel momento è stato un lungo giro a mano: esportare gli SVG o i PNG dal LAP, caricarli uno per uno sulle schede dei reperti, e ogni volta che una linea doveva essere più sottile o un carattere diverso, aprire il file in Inkscape, Illustrator o Affinity e correggerlo, file per file.
+
+Con **BraDypUS 5.37** questo giro non serve più. Il nuovo plugin **LAP** legge direttamente il database del LAP, mette ogni disegno accanto alla scheda che lo riguarda e lo ridisegna a richiesta, con le impostazioni grafiche che decidiamo una volta per tutte. Fa parte della serie dei plugin archeologici di BraDypUS 5, dopo [la cronologia](/it/blog/sistema-cronologia-bradypus/), [il radiocarbonio](/it/blog/datazione-radiocarbonio-bradypus/) e [il Model Context Protocol](/it/blog/mcp-bradypus-assistenti-ai/); per una panoramica della versione 5 c'è [l'articolo di presentazione](/it/blog/bradypus-v5/). La guida completa è su [docs.bdus.lad-sapienza.it](https://docs.bdus.lad-sapienza.it/guide/system-plugins/lap.html).
+
+Una premessa: il plugin **non è stato realizzato né approvato dagli autori del LAP**. Legge i file JSON che il loro programma salva e scrive file dello stesso formato; lo abbiamo provato su database salvati dal LAP 4.3 e 4.4. Abbiamo condiviso il lavoro con loro, e se il formato cambierà con le prossime versioni del LAP, adegueremo il plugin.
+
+![Lo stesso disegno esportato dal LAP (a sinistra) e generato da BraDypUS con una grafica vicina a quella del LAP (a destra), su quattro frammenti.](confronto-lap-bradypus.webp)
+*Gli stessi disegni, esportati dal LAP (a sinistra) e generati da BraDypUS con una grafica vicina a quella del LAP (a destra). Sono frammenti della missione archeologica della Sapienza a Çuka e Ajtoit (Albania): dati di lavoro, non ancora pubblicati.*
+
+## Che cosa fa
+
+In breve:
+
+- **importa** il database del LAP (una cartella in zip, o il solo file JSON) e collega ogni disegno alla scheda del reperto;
+- **unisce** più stagioni di lavoro, nell'ordine che si vuole, senza mai sovrascrivere un disegno più recente con uno più vecchio;
+- **mostra** i disegni nella scheda del record, a scala 1:1, 1:2 o 1:3, con o senza foto, e li scarica in SVG;
+- **ridisegna** con uno stile grafico configurabile per tabella: spessori, colori, tratteggi, testi, barra di scala, didascalia;
+- **prepara i fogli** di disegni alla stessa scala, da cui comporre le tavole;
+- **riesporta** tutto nel formato del LAP.
+
+## Attivarlo e importare
+
+Come per gli altri plugin di sistema, l'attivazione è in **Config → Tabelle**: si sceglie la tabella dei reperti, si trova la sezione *Disegni Laser Aided Profiler (LAP)* e si indica il **campo che corrisponde alla sigla del disegno nel LAP**, di solito il numero di inventario. Un secondo campo, il *suffisso*, dice come si chiamano più disegni dello stesso oggetto: con `-D{n}`, i disegni `2023_102-D1` e `2023_102-D2` finiscono entrambi sulla scheda `2023_102`.
+
+![Il pannello di configurazione del plugin LAP nelle impostazioni della tabella: il campo abbinato alla sigla del LAP e il suffisso.](config-lap.webp)
+*Il pannello di attivazione, in un'applicazione di prova.*
+
+L'importazione è in **Importa dati → LAP**: si sceglie la tabella e il file, e si preme **Anteprima**. Non viene scritto nulla finché non si preme *Importa*: l'anteprima elenca ogni disegno con quello che gli succederebbe (nuovo, aggiornato, completato, identico, più vecchio di quello già presente) e la scheda a cui corrisponde.
+
+![La pagina di importazione LAP con l'anteprima: i conteggi e, per ogni disegno, se è nuovo e a quale scheda è collegato.](import-lap.webp)
+*L'anteprima di un'importazione. Qui i disegni sono già nel database, quindi non cambierebbe nulla.*
+
+Tre regole rendono l'importazione ripetibile e sicura:
+
+1. **Un disegno è riconosciuto dalla data di creazione, non dalla sigla**: le sigle si correggono, si rinominano, e il disegno resta lo stesso.
+2. **Ripetere l'importazione non cambia nulla**, e il risultato non dipende dall'ordine con cui si importano le stagioni: un disegno più vecchio non sostituisce mai uno più recente, e un database privo di una foto non toglie quella già presente.
+3. **Un disegno senza scheda non si perde**: resta in attesa. Per ognuno si può lasciarlo lì, creare la scheda, indicare il numero di una scheda esistente o scartarlo; i refusi nelle sigle (separatori, maiuscole, zeri iniziali) vengono segnalati con un suggerimento, ma mai applicati da soli. L'importazione è tutto o niente: se un disegno non può essere scritto, non cambia nulla.
+
+Dal punto di vista della sicurezza, lo zip è trattato come un file non fidato: si legge solo il formato JSON (mai quello binario *pickle* di Python, che può eseguire codice) e nessun file viene estratto usando i nomi contenuti nell'archivio.
+
+## Il disegno nella scheda
+
+Una scheda con disegni mostra una sezione **LAP**: ogni disegno, ricostruito al momento a partire dai dati importati, con sigla, diametro, orlo, fondo, coperchio, EVE, date e versione del software. Questi valori sono ricercabili come qualunque altro campo: diametro maggiore di 20 cm, orlo conservato, e così via.
+
+![La sezione LAP di una scheda: disegno in scala 1:1 con la foto del frammento, e a destra i dati del disegno.](scheda-lap.webp)
+*La sezione LAP di una scheda dei materiali. Il testo in cima al disegno è la nota salvata con esso nel LAP.*
+
+Ogni disegno si scarica in SVG, e nel file ogni tipo di elemento (sezione, asse, linea dell'orlo, dettagli, barra di scala…) è un **livello a sé**, che si può selezionare per intero in un programma di grafica. Della foto l'SVG contiene solo la parte che il disegno mostra, ritagliata lungo la maschera; la foto originale resta intatta. I disegni non sono salvati tra i file: seguono sempre l'ultima importazione.
+
+## Lo stile grafico: scritto una volta, valido per tutti
+
+È la seconda ragione per cui il plugin esiste. Un super-amministratore apre **Config → Tabelle → Stile dei disegni** e imposta, per ogni tipo di linea (sezione, contorno speculare, asse, orlo, fondo, flessi, rotture, misure, dettagli), se è visibile, quanto è spessa, di che colore e se continua, tratteggiata o puntinata; poi il riempimento della sezione, da che lato sta, se la foto sta davanti o dietro, il carattere, il testo del diametro, la barra di scala e una **didascalia** composta con i campi del database. Tutte le misure sono in millimetri **sulla carta**, uguali a qualunque scala.
+
+![La pagina Stile dei disegni: tabella delle linee con visibilità, spessore, colore e tratto, e a destra l'anteprima di un disegno reale in scala 1:3.](stile-disegni.webp)
+*La pagina dello stile: il disegno a destra si ridisegna mentre si cambiano i valori, e «Misura di stampa» lo mostra grande come sarà stampato.*
+
+Finché non si preme *Salva* non cambia nulla per gli altri utenti. Ogni SVG porta anche i metadati Dublin Core (titolo, autore, licenza), configurabili.
+
+## Materiale per le tavole
+
+BraDypUS **non impagina le tavole**: dà il materiale. Dall'elenco delle schede, con **Esporta → Disegni per tavole (SVG)**, i risultati di una qualunque ricerca diventano un archivio zip con fogli grandi, in cui ogni disegno è un gruppo da spostare per intero in Inkscape, Affinity o Illustrator, tutti alla stessa scala e con gli orli allineati; un file per disegno; e un indice CSV con i dati. Sui nostri dati, 846 disegni sono diventati nove fogli A0 in circa nove secondi.
+
+![Uno dei fogli esportati: centinaia di profili di ceramica in righe, alla stessa scala, con diametro e didascalia.](fogli-tavole.webp)
+*Un foglio, così come viene esportato: con i disegni non finiti e le note di lavoro, che spetta all'autore della tavola scegliere e ripulire.*
+
+Scegliere cosa va dove, riempire gli spazi, impaginare resta lavoro dell'autore, ed è giusto così: il foglio toglie la parte meccanica, non quella editoriale.
+
+## Di nuovo verso il LAP
+
+Il flusso funziona anche al contrario. Dall'elenco di una tabella con il plugin, un amministratore scarica i disegni trovati (o tutti) come un nuovo database del LAP, con i cambiamenti che nel frattempo sono stati uniti da più stagioni. Sui nostri dati l'esportazione si reimporta in BraDypUS con tutti i disegni identici, e la libreria Deposit usata dal LAP la legge senza errori. **Non abbiamo ancora verificato che si apra nell'applicazione LAP stessa**: se provate, ci farebbe piacere sapere come va.
+
+## Che cosa abbiamo ricostruito, e come
+
+È l'unica parte del lavoro che riscrive qualcosa del programma degli autori, e vogliamo dirlo con chiarezza: **nulla del software del LAP è stato decompilato o copiato**. Profilo, dettagli, linee e foto sono posizionati come il LAP li salva. Ma alcuni elementi non sono salvati e vanno ricostruiti: contorno speculare, asse e segni di rottura, linee dell'orlo e del fondo, testo del diametro, barra di scala. Li abbiamo ricostruiti confrontando i dati del database con gli SVG che il LAP stesso ne ricava: sui nostri dati il **97% delle linee rette e curve cade entro 0,25 mm** da quelle del LAP. Restano differenze alle estremità delle linee dell'orlo e del fondo e nella posizione delle etichette; la barra di scala è un'approssimazione; alcune scelte, poi, sono volutamente diverse (lo stile è configurabile, il carattere non segue la larghezza del disegno).
+
+Per l'esportazione abbiamo letto anche il codice pubblicato di Deposit (GPL-3.0), solo per capire come si comporta il database.
+
+## Perché non una connessione diretta al database
+
+Il LAP può lavorare su un database PostgreSQL, ma abbiamo scelto di non condividerne uno con lui: aprire una porta del database sarebbe un rischio che preferiamo evitare, e, per quanto abbiamo capito, il LAP riscrive l'intero schema a ogni salvataggio, così ciò che BraDypUS vi tenesse accanto andrebbe perso. Una strada migliore potrebbe essere che il LAP invii i suoi disegni a BraDypUS via HTTPS, attraverso l'API: l'importazione è già un'API, e la pagina web ne è solo un client. È un'idea da esplorare insieme agli autori, quando i loro nuovi strumenti saranno pronti.
+
+## Cosa non fa
+
+- Non impagina le tavole (vedi sopra) e non calcola, per ora, misure derivate dal profilo come altezza conservata, spessori o capacità.
+- Non abbiamo verificato che l'esportazione si apra nell'applicazione LAP.
+- I disegni mostrati sono quelli ricostruiti da BraDypUS: possono differire in dettagli dai file SVG che il LAP produce con le sue impostazioni correnti.
+- Se il formato del LAP cambia, importazione ed esportazione potrebbero smettere di funzionare finché non adeguiamo il plugin: in tal caso, per favore, [segnalatelo](https://github.com/lad-sapienza/BraDypUS/issues).
+
+## Guida rapida
+
+1. **Attiva il plugin:** *Config → Tabelle* → tabella dei reperti → *Disegni Laser Aided Profiler (LAP)* → campo abbinato e suffisso → *Attiva*.
+2. **Importa:** *Importa dati → LAP* → scegli la tabella e lo zip (o il JSON) → *Anteprima* → *Importa*.
+3. **Sistema lo stile:** *Config → Tabelle → Stile dei disegni*, e *Salva*.
+4. **Consulta** i disegni nella sezione LAP delle schede, o scaricali; **prepara le tavole** con *Esporta → Disegni per tavole*; **riesporta** per il LAP, se serve.
+
+**Per approfondire:** [Guida al plugin LAP](https://docs.bdus.lad-sapienza.it/guide/system-plugins/lap.html) · [Plugin di sistema](https://docs.bdus.lad-sapienza.it/guide/system-plugins/) · [Come funziona, per sviluppatori](https://docs.bdus.lad-sapienza.it/dev/lap.html) · [Laser Aided Profiler](https://www.laseraidedprofiler.com).
