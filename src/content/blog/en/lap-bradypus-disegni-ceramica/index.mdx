@@ -27,7 +27,7 @@ In short:
 - it **merges** several seasons of work, in any order, without ever overwriting a newer drawing with an older one;
 - it **shows** the drawings in the record, at scale 1:1, 1:2 or 1:3, with or without the photo, and downloads them as SVG;
 - it **redraws** them with a graphic style configurable per table: widths, colours, dashes, texts, scale bar, caption;
-- it **prepares sheets** of drawings at the same scale, to compose plates from;
+- it **prepares sheets** of drawings at the same scale, on the page size you choose (A0 to A4) and as a PDF too, to compose plates from;
 - it **exports back** everything in the LAP format.
 
 ## Activating it and importing
@@ -72,12 +72,14 @@ Until you click *Save* nothing changes for the other users. Each SVG also carrie
 
 ## Material for plates
 
-BraDypUS **does not lay out plates**: it gives you the material. From the list of records, with **Export → Drawings for plates (SVG)**, the results of any search become a zip with large sheets, in which every drawing is a group to be moved as a whole in Inkscape, Affinity or Illustrator, all at the same scale and with the rims aligned; one file per drawing; and a CSV index with the data. On our data, 846 drawings made nine A0 sheets in about nine seconds.
+BraDypUS **does not lay out plates**: it gives you the material. From the list of records, with **Export → Drawings for plates (SVG, PDF)**, the results of any search become a zip with the sheets, in which every drawing is a group to be moved as a whole in Inkscape, Affinity or Illustrator, all at the same scale and with the rims aligned; one file per drawing; and a CSV index with the data. On our data, with 5.37, 846 drawings made nine A0 sheets in about nine seconds.
+
+With **5.38** you also choose the page: A0 to A4, upright or landscape, and every sheet is exactly that page, whatever is on it, and measures on paper what it says: at 1:3 a drawing of 90 mm is 30 mm long on an A4. The scale bar is at the bottom left. A drawing that does not fit the page at the chosen scale is never enlarged, squeezed or cut: it stays out of the sheets, is still in the folder of the drawings, and the CSV index flags it with an empty sheet; the export also tells you how many they are. To get them onto the sheets you can choose a larger page or a smaller scale, or turn on **Draw again, at a scale of their own, the drawings too large for the page**: each is drawn at the smallest scale 1:n at which it fits, with its own scale bar and a caption with the right scale. You can finally add a **PDF** (`plates.pdf`, one page per sheet, vector, with the photos inside), written by the server with `rsvg-convert`: the official Docker images contain it, while a manual installation has to install it; without it, the SVG sheets still work.
 
 For detailed plate layout we recommend the [PyPottery](https://lrncrd.github.io/PyPottery/) suite, and in particular [PyPotteryLayout](https://lrncrd.github.io/PyPottery/pypotterylayout/), built to compose publication-ready pottery plates, with scales, captions and plate numbers. After our work we asked for, and obtained, the possibility for PyPotteryLayout to import SVG as well as raster images, available from [version 0.3.5](https://github.com/lrncrd/PyPotteryLayout/releases/tag/0.3.5): the drawings exported by BraDypUS thus reach the layout without losing their vector nature.
 
 ![One of the exported sheets: hundreds of pottery profiles in rows, at the same scale, with diameter and caption.](/blog/it/lap-bradypus-disegni-ceramica/fogli-tavole.webp)
-*One sheet, as exported: with the unfinished drawings and the working notes, which the author of the plate has to choose and clean.*
+*One sheet, as it was exported with 5.37, when it was as tall as its content (it now has the page you choose): with the unfinished drawings and the working notes, which the author of the plate has to choose and clean.*
 
 Choosing what goes where, filling the gaps and laying out the page remains the author's work, and rightly so: the sheet takes away the mechanical part, not the editorial one.
 

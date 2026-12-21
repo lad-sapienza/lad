@@ -27,7 +27,7 @@ In breve:
 - **unisce** più stagioni di lavoro, nell'ordine che si vuole, senza mai sovrascrivere un disegno più recente con uno più vecchio;
 - **mostra** i disegni nella scheda del record, a scala 1:1, 1:2 o 1:3, con o senza foto, e li scarica in SVG;
 - **ridisegna** con uno stile grafico configurabile per tabella: spessori, colori, tratteggi, testi, barra di scala, didascalia;
-- **prepara i fogli** di disegni alla stessa scala, da cui comporre le tavole;
+- **prepara i fogli** di disegni alla stessa scala, nel formato di pagina scelto (da A0 ad A4) e anche in PDF, da cui comporre le tavole;
 - **riesporta** tutto nel formato del LAP.
 
 ## Attivarlo e importare
@@ -72,12 +72,14 @@ Finché non si preme *Salva* non cambia nulla per gli altri utenti. Ogni SVG por
 
 ## Materiale per le tavole
 
-BraDypUS **non impagina le tavole**: dà il materiale. Dall'elenco delle schede, con **Esporta → Disegni per tavole (SVG)**, i risultati di una qualunque ricerca diventano un archivio zip con fogli grandi, in cui ogni disegno è un gruppo da spostare per intero in Inkscape, Affinity o Illustrator, tutti alla stessa scala e con gli orli allineati; un file per disegno; e un indice CSV con i dati. Sui nostri dati, 846 disegni sono diventati nove fogli A0 in circa nove secondi.
+BraDypUS **non impagina le tavole**: dà il materiale. Dall'elenco delle schede, con **Esporta → Disegni per tavole (SVG, PDF)**, i risultati di una qualunque ricerca diventano un archivio zip con i fogli, in cui ogni disegno è un gruppo da spostare per intero in Inkscape, Affinity o Illustrator, tutti alla stessa scala e con gli orli allineati; un file per disegno; e un indice CSV con i dati. Sui nostri dati, con la 5.37, 846 disegni sono diventati nove fogli A0 in circa nove secondi.
+
+Con la **5.38** si sceglie anche la pagina: da A0 ad A4, in verticale o in orizzontale, e ogni foglio è esattamente quella pagina, qualunque cosa contenga, e in stampa misura quello che dice: a 1:3 un disegno di 90 mm è lungo 30 mm su un A4. La barra di scala sta in basso a sinistra. Un disegno che alla scala scelta non entra nella pagina non viene mai ingrandito, rimpicciolito o tagliato: resta fuori dai fogli, è comunque nella cartella dei disegni, e l'indice CSV lo segnala lasciando vuoto il foglio; l'esportazione dice anche quanti sono. Per averli sui fogli si può scegliere una pagina più grande o una scala minore, oppure attivare **Ridisegna, a una scala propria, i disegni troppo grandi**: ognuno viene ridisegnato alla scala 1:n più piccola in cui entra, con la barra di scala e la didascalia con la scala giusta. Si può infine aggiungere un **PDF** (`plates.pdf`, una pagina per foglio, vettoriale, con le foto dentro), scritto dal server con `rsvg-convert`: le immagini Docker ufficiali lo contengono, mentre in un'installazione manuale va installato; senza, i fogli SVG funzionano comunque.
 
 Per un'impaginazione dettagliata delle tavole consigliamo la suite [PyPottery](https://lrncrd.github.io/PyPottery/), e in particolare [PyPotteryLayout](https://lrncrd.github.io/PyPottery/pypotterylayout/), pensata proprio per comporre tavole di ceramica pronte per la pubblicazione, con scale, didascalie e numeri di tavola. Dopo il nostro lavoro abbiamo chiesto, e ottenuto, che PyPotteryLayout importasse anche gli SVG, oltre alle immagini raster, e la funzione è disponibile dalla [versione 0.3.5](https://github.com/lrncrd/PyPotteryLayout/releases/tag/0.3.5): i disegni esportati da BraDypUS arrivano così nell'impaginazione senza perdere la loro natura vettoriale.
 
 ![Uno dei fogli esportati: centinaia di profili di ceramica in righe, alla stessa scala, con diametro e didascalia.](fogli-tavole.webp)
-*Un foglio, così come viene esportato: con i disegni non finiti e le note di lavoro, che spetta all'autore della tavola scegliere e ripulire.*
+*Un foglio, così come veniva esportato con la 5.37, quando era alto quanto il suo contenuto (ora ha la pagina scelta): con i disegni non finiti e le note di lavoro, che spetta all'autore della tavola scegliere e ripulire.*
 
 Scegliere cosa va dove, riempire gli spazi, impaginare resta lavoro dell'autore, ed è giusto così: il foglio toglie la parte meccanica, non quella editoriale.
 
