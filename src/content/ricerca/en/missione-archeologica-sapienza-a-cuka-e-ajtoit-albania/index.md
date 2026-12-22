@@ -5,7 +5,7 @@ date: 2022-03-03
 order: 100
 img: cuka_ajtoit.webp
 pinned: true
-description: The Sapienza Archaeological Mission to Çuka e Ajtoit (Albania) is a joint project carried out in collaboration with the Albanian Institute of Archaeology of Tirana and the Academy of Albanological Studies, operating in the field with the official recognition of the Ministry of Foreign Affairs and International Cooperation of the Italian Republic. It has been active in the field since 2021 and is directed by Julian Bogdani (Sapienza, Rome) and Albana Meta (IA, Tirana).
+description: The Sapienza Archaeological Mission to Çuka e Ajtoit (Albania) is a joint project carried out in collaboration with the Albanian Institute of Archaeology of Tirana and the Academy of Albanological Studies, operating in the field with the official recognition of the Ministry of Foreign Affairs and International Cooperation of the Italian Republic. It has been active in the field since 2021 and is directed by Julian Bogdani (Sapienza, Rome) and Nevila Molla (IA, Tirana).
 ---
 
 ## The Archaeological Mission
@@ -124,6 +124,47 @@ Over the years, the members of the mission have carried out an important process
 -	*L'Epiro e l'Illiria Meridionale: Scavi e Ricerche Recenti*, 6 May 2021. Webinar, University of Bologna. Title of the paper by Julian Bogdani: “Siti fortificati di secondo ordine in Caonia. Il caso di Çuka e Aitoit”. [https://site.unibo.it/butrint/en/agenda/bogdani-siti-fortificati-di-secondo-ordine-in-caonia-il-caso-di-uka-e-aitoit](https://site.unibo.it/butrint/en/agenda/bogdani-siti-fortificati-di-secondo-ordine-in-caonia-il-caso-di-uka-e-aitoit)
 -	*Beyond the wall: Study of fortifications between architecture and history*. (Section: 2. Study Scales and Goals: citadel, city, region). Online meetings curated by the École française d'Athènes (EfA). 7 December 2020. Title of the paper by Julian Bogdani: "Fortifying the ethnos. The case study of Chaonia, Epirus"
 
+
+
+## 2026 Season
+
+The sixth archaeological season of the joint Italian-Albanian Mission to Çuka e Ajtoit by Sapienza University of Rome and the Institute of Archaeology of Tirana (IA) took place between 7 June and 4 July 2026, with the participation of a research team made up of Italian and Albanian researchers and students. For the first time, the mission was able to rely systematically on the collaboration of physical anthropologists from the Laboratory of Palaeoanthropology and Bioarchaeology of Sapienza.
+
+No new survey was carried out in the so-called “upper town” this year: only brief checks on the ground were made, in order to complete the photographic documentation of the monuments ahead of the publication of the first monograph on the site.
+
+Fieldwork concerned first of all the area of the so-called “Palace” (W4-01), where two new stratigraphic test trenches were opened (2026-01 and 2026-02). The first brought to light a sequence of Hellenistic levelling layers and a wall built of large squared blocks; the deepest layer, lying directly on the bedrock, yielded a bronze coin of the _koinon_ of the Epirotes, datable after 148 BC. The second trench made it possible to define a room bounded by block walls, with a probable entrance on its southern side. A thick collapse layer, with traces of fire and material of the 2nd–1st century BC, documents its abandonment and destruction. The deepest levels yielded black-gloss pottery of Classical tradition and, once again, impasto pottery and flint fragments, confirming the observations of 2025: the area was already frequented during the Bronze Age.
+
+Research also continued at the so-called Basilica of Çiflik. The investigation of the central apse unfortunately established that the area had been heavily damaged by clandestine digging after 2023, which destroyed the stone-slab pavement and the underlying deposits. In the central nave, in the area of the _bema_, two superimposed graves were investigated: the earlier one held the inhumation of a child of about ten years, buried with a necklace of glass-paste beads and shells, two bronze earrings and a glass chalice. Outside the church, in front of the western entrance, a test trench exposed the access stairway and the remains of an external stone-slab pavement, together with a pit containing numerous human bones from destroyed burials.
+
+In 2026 a collaboration was started with the Laboratory of Palaeoanthropology and Bioarchaeology of the Department of Environmental Biology of Sapienza: all the human skeletal remains recovered by the mission, from both the Basilica of Çiflik and Kisha e Psarit, were analysed, and the data are currently being digitised. Thanks to special funding from the Ministry of Foreign Affairs and International Cooperation, isotopic analyses were also carried out on 60 archaeological samples; the results are being processed.
+
+As in previous seasons, fieldwork was accompanied by the activities of the Mission's materials laboratory: washing, sorting into classes, inventorying, cataloguing, typological study, drawing with the Laser Aided Profiler and photographic documentation. During the season 305 finds were inventoried. The material from the Palace belongs to a fully Hellenistic horizon, extending as far as the 2nd–1st century BC, while that from the Basilica confirms the use of the cemetery area in the High and Late Middle Ages. As always, the study and cataloguing work was accompanied by teaching activities for the participating students.
+
+**Participants**
+
+Mission direction:
+- Nevila **Molla** (co-director of the mission, IA)
+- Julian **Bogdani** (co-director of the mission, Sapienza, Rome)
+
+Senior staff:
+- Nadia **Aleotti** (Sapienza, Rome)
+- Francesca **D'Ambola** (PhD candidate, Sapienza, Rome)
+- Matilde **Fortunato** (Sapienza, Rome)
+- Dea **Hate** (independent researcher)
+- Giuseppe **Monte** (PhD candidate, University of Catania)
+
+Physical anthropology (Laboratory of Palaeoanthropology and Bioarchaeology, Sapienza, Rome):
+- Mary Anne **Tafuri** (Sapienza, Rome)
+- Ileana **Micarelli** (Sapienza, Rome)
+
+BA, MA, Postgraduate Schools:
+- Claudia **Bellini** (Sapienza, Rome)
+- Vincenzo Maria **Giarratana** (Sapienza, Rome)
+- Marco **Hyra** (University of Bologna)
+- Noemi **Maltalenti** (Postgraduate School of Archaeology, Sapienza, Rome)
+- Milan **Oppermann** (Sapienza, Rome)
+- Flaminia Althea **Ricci** (Postgraduate School of Art History, Sapienza, Rome)
+- Giulia **Shaskaj** (Sapienza, Rome)
 
 
 ## 2025 Season
@@ -325,28 +366,28 @@ Finally, thanks go to the ALBCORS programme of the [National Geoportal of Albani
 
 ## Institutional partners
 
-<div className="row text-center">
-  <div className="col-sm-3">
-    ![Sapienza Università di Roma](/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/sapienza.webp)  
+<div class="row text-center">
+  <div class="col-sm-3">
+    <img src="/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/sapienza.webp" alt="Sapienza Università di Roma" class="img-fluid" style="max-height: 100px;" /><br />
     Sapienza University of Rome
   </div>
-  <div className="col-sm-3">
-    ![Akademia e Shkencave të Shqipërisë](/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/ash.webp)  
+  <div class="col-sm-3">
+    <img src="/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/ash.webp" alt="Akademia e Shkencave të Shqipërisë" class="img-fluid" style="max-height: 100px;" /><br />
     Academy of Sciences of Albania
   </div>
-  <div className="col-sm-3">
-    ![Instituti i Arkeologjisë Tiranë (Albania)](/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/iat.webp)  
+  <div class="col-sm-3">
+    <img src="/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/iat.webp" alt="Instituti i Arkeologjisë Tiranë (Albania)" class="img-fluid" style="max-height: 100px;" /><br />
     Institute of Archaeology, Tirana (Albania)
   </div>
   
-  <div className="col-sm-3">
-    ![Laboratorio di Archeologia Digitale alla Sapienza](/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/lad-blue.webp)  
+  <div class="col-sm-3">
+    <img src="/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/lad-blue.webp" alt="Laboratorio di Archeologia Digitale alla Sapienza" class="img-fluid" style="max-height: 100px;" /><br />
     Digital Archaeology Laboratory at Sapienza
   </div>
 </div>
-<div className="row text-center">
-  <div className="col-sm-6 offset-sm-3">
-    ![Ministero degli Affari Esteri e della Cooperazione Internazionale](/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/maeci.webp)  
+<div class="row text-center">
+  <div class="col-sm-6 offset-sm-3">
+    <img src="/ricerca/it/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/maeci.webp" alt="Ministero degli Affari Esteri e della Cooperazione Internazionale" class="img-fluid" style="max-height: 100px;" /><br />
     With the official recognition (since 2022) and financial support (since 2023) of the Ministry of Foreign Affairs and International Cooperation.
   </div>
 </div>
