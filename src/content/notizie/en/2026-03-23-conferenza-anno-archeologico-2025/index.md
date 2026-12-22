@@ -2,7 +2,7 @@
 title: "Participation in the international conference “Viti Arkeologjik 2025”"
 img: konferenca-shkencore-viti-arkeologjik-2025.webp
 date: 2026-03-23
-description: "On Thursday 25 March 2026, the co-director of the Italian-Albanian Archaeological Mission at Çuka e Ajtoit will take part with a paper in the conference “Viti Arkeologjik 2025” at the Academy of Sciences of the Republic of Albania"
+description: "On Wednesday 25 March 2026, the co-director of the Italian-Albanian Archaeological Mission at Çuka e Ajtoit will take part with a paper in the conference “Viti Arkeologjik 2025” at the Academy of Sciences of the Republic of Albania"
 tags:
   - Conference
   - Archaeology
@@ -11,7 +11,7 @@ tags:
   - Research
 ---
 
-On Thursday 25 March 2026, the co-director of the Italian-Albanian Archaeological Mission at Çuka e Ajtoit, Julian Bogdani, will take part with a paper in the conference "Viti Arkeologjik 2025" (Archaeological Year 2025) at the Academy of Sciences of the Republic of Albania. This conference will present the results of the 2025 excavation and research campaign at the site of Çuka e Ajtoit.
+On Wednesday 25 March 2026, the co-director of the Italian-Albanian Archaeological Mission at Çuka e Ajtoit, Julian Bogdani, will take part with a paper in the conference "Viti Arkeologjik 2025" (Archaeological Year 2025) at the Academy of Sciences of the Republic of Albania. This conference will present the results of the 2025 excavation and research campaign at the site of Çuka e Ajtoit.
 
 ---
 

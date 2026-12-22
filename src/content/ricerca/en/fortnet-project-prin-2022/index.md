@@ -3,7 +3,7 @@ title: "FortNet. Fortification and population network in coastal Chaonia, Northe
 author: Julian Bogdani
 date: 2023-10-01
 img: fortnet-loghi-sapienza.webp
-description: Research project, P.I. Julian Bogdani, funded by the “Progetti di Ricerca - Progetti Piccoli” programme of Sapienza University of Rome, year 2022, prot. RP12218161C7325E
+description: PRIN 2022 research project, P.I. Enrico Giorgi (University of Bologna), head of the Sapienza unit Julian Bogdani, CUP J53D23000100006
 ---
 
 

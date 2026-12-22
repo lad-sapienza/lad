@@ -19,7 +19,7 @@ img: inrome.webp
 
 ## Abstract
 
-Il [LAD: Laboratorio di Archeologia Digitale della Sapienza](https://lad.saras.uniroma1.it) fa parte del gruppo di lavoro del progetto ERC Advanced IN-Rome, che vede come capofila la Scuola Normale Superiore e [Barbara Borg](https://en.wikipedia.org/wiki/Barbara_Borg) come Principal Investigator.
+Il [LAD: Laboratorio di Archeologia Digitale della Sapienza](https://lad-sapienza.it) fa parte del gruppo di lavoro del progetto ERC Advanced IN-Rome, che vede come capofila la Scuola Normale Superiore e [Barbara Borg](https://en.wikipedia.org/wiki/Barbara_Borg) come Principal Investigator.
 
 Il progetto IN-Rome ha l’obiettivo di comprendere lo sviluppo urbano e l’uso dello spazio del suburbio di Roma, in un’area di circa 13 km rispetto al circuito delle Mura Serviane dalla tarda Repubblica al III secolo d.C. sfruttando il potenziale informativo contenuto nelle iscrizioni conservate nella banca dati [Epigraphic Database Roma (EDR)](http://www.edr-edr.it), che vede tra i responsabili scientifici del progetto Silvia Orlandi, Professoressa di Epigrafia presso la Sapienza.
 

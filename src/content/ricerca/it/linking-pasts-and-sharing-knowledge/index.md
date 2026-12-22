@@ -209,13 +209,13 @@ Aula ex Cataloghi Lignei
 </a>
     </div>
     <div class="col-4">
-      <a href="https://lad.saras.uniroma1.it/" title="LAD: Laboratorio di Archeologia Digitale alla Sapienza">
+      <a href="https://lad-sapienza.it/" title="LAD: Laboratorio di Archeologia Digitale alla Sapienza">
         LAD: Laboratorio di Archeologia Digitale alla Sapienza
       </a>
       <hr />
-      <a href="https://lad.saras.uniroma1.it/" title="LAD: Laboratorio di Archeologia Digitale alla Sapienza">
+      <a href="https://lad-sapienza.it/" title="LAD: Laboratorio di Archeologia Digitale alla Sapienza">
         
-[![LAD: Laboratorio di Archeologia Digitale alla Sapienza](./lad-sapienza.webp)](https://lad.saras.uniroma1.it/)
+[![LAD: Laboratorio di Archeologia Digitale alla Sapienza](./lad-sapienza.webp)](https://lad-sapienza.it/)
 
 </a>
     </div>

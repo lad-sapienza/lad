@@ -11,7 +11,7 @@ tags:
   - Grandi Scavi Sapienza
 ---
 
-The [Sapienza Archaeological Mission in Albania](../../ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/), as part of the [PRIN 2022 FortNet](https://lad.saras.uniroma1.it/ricerca/fortnet-project-prin-2022/) project, is pleased to host a meeting with **Richard Hodges** on "Butrint: crossroads of the Mediterranean", on the occasion of the recent publication of the volumes:
+The [Sapienza Archaeological Mission in Albania](../../ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/), as part of the [PRIN 2022 FortNet](https://lad-sapienza.it/en/ricerca/fortnet-project-prin-2022/) project, is pleased to host a meeting with **Richard Hodges** on "Butrint: crossroads of the Mediterranean", on the occasion of the recent publication of the volumes:
 - *Butrint 8. The Late Roman and Middle Byzantine Archaeology of Butrint, its Enclave, Saranda and Santi Quaranta*, edited by Richard Hodges and Nevila Molla (Oxbow Books, 2025), and
 - *Butrint. At the Crossroads of the Mediterranean* by Richard Hodges (Bloomsbury 2025).
 

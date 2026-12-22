@@ -11,7 +11,7 @@ tags:
   - Databases
 ---
 
-Registration is now open for the Digital Archaeology teaching labs, organised as part of the Archaeological Research Methodology, Digital Archaeology and Digital Humanities courses, in collaboration with the [ERC Advanced PAThs](https://atlas.paths-erc.eu/) project and [the Sapienza archaeological mission in Albania](https://lad.saras.uniroma1.it/ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/), which aim to provide the theoretical and practical foundations needed to set up and independently develop your own **GIS** projects and to engage with the world of digital cartography and the creation and management of online **databases** (DB, SQL and BraDypUS).
+Registration is now open for the Digital Archaeology teaching labs, organised as part of the Archaeological Research Methodology, Digital Archaeology and Digital Humanities courses, in collaboration with the [ERC Advanced PAThs](https://atlas.paths-erc.eu/) project and [the Sapienza archaeological mission in Albania](https://lad-sapienza.it/en/ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/), which aim to provide the theoretical and practical foundations needed to set up and independently develop your own **GIS** projects and to engage with the world of digital cartography and the creation and management of online **databases** (DB, SQL and BraDypUS).
 
 
 The labs will be held in person at Sapienza Università di Roma, Aula III multimediale, on the first floor of the Faculty of Letters and Philosophy building (CU003), on 27, 28 April and 4, 5, 11, 12 May 2023.

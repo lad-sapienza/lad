@@ -11,7 +11,7 @@ tags:
   - Banche Dati
 ---
 
-Sono aperte le iscrizioni ai laboratori didattici di Archeologia Digitale, organizzati nell’ambito dei corsi di Metodologie della ricerca Archeologica, Digital Archaeology e Informatica Umanistica, in collaborazione con il progetto [ERC Advanced PAThs](https://atlas.paths-erc.eu/) e [la missione archeologica della Sapienza in Albania](https://lad.saras.uniroma1.it/ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/), che si pongono l’obiettivo di fornire le basi teoriche e pratiche necessarie per impostare e sviluppare in autonomia i propri progetti **GIS** e affrontare il mondo della cartografia numerica, della creazione e gestione di **banche dati** online (DB, SQL e BraDypUS).
+Sono aperte le iscrizioni ai laboratori didattici di Archeologia Digitale, organizzati nell’ambito dei corsi di Metodologie della ricerca Archeologica, Digital Archaeology e Informatica Umanistica, in collaborazione con il progetto [ERC Advanced PAThs](https://atlas.paths-erc.eu/) e [la missione archeologica della Sapienza in Albania](https://lad-sapienza.it/it/ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/), che si pongono l’obiettivo di fornire le basi teoriche e pratiche necessarie per impostare e sviluppare in autonomia i propri progetti **GIS** e affrontare il mondo della cartografia numerica, della creazione e gestione di **banche dati** online (DB, SQL e BraDypUS).
 
 
 I laboratori si terranno in presenza presso Sapienza Università di Roma, Aula III multimediale, al primo piano dell'edificio di Lettere e Filosofia (CU003), nei giorni di 27, 28 Aprile e 4, 5, 11, 12 Maggio 2023.

@@ -13,7 +13,7 @@ tags:
 
 Il 27 e il 28 maggio 2025, il condirettore della Missione Archeologica italo-albanese a Çuka e Ajtoit, Julian Bogdani, e la dott.ssa Veronica Castigniani (Università di Catania) parteciperanno con un intervento dal titolo “The fortified landscape of the _ethnos_: the case study of Hellenistic Cestrine, Epirus.” alla conferenza internazionale “Forteresses, forts et camps dans l’aménagement des territoires. De la Méditerranée aux marges des royaumes perse, hellénistiques e de l’Empire romain”, presso l'Università di Nanterre, Parigi.
 
-La partecipazione si svolge nell’àmbito delle attività della [Missione Archeologica Italo-Albanese a Çuka e Ajtoit](https://lad.saras.uniroma1.it/ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/) e nell’àmbito del progetto [PRIN 2022 “FortNet. Fortification and population network in coastal Chaonia, Northern Epirus (Albania) between Iron Age and the Medieval period: a longue durée approach to the study of settlements, economic and defensive systems”](https://lad.saras.uniroma1.it/ricerca/fortnet-project-prin-2022/).
+La partecipazione si svolge nell’àmbito delle attività della [Missione Archeologica Italo-Albanese a Çuka e Ajtoit](https://lad-sapienza.it/it/ricerca/missione-archeologica-sapienza-a-cuka-e-ajtoit-albania/) e nell’àmbito del progetto [PRIN 2022 “FortNet. Fortification and population network in coastal Chaonia, Northern Epirus (Albania) between Iron Age and the Medieval period: a longue durée approach to the study of settlements, economic and defensive systems”](https://lad-sapienza.it/it/ricerca/fortnet-project-prin-2022/).
 
 ---
 
