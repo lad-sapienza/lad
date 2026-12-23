@@ -62,6 +62,7 @@ Over the years, the members of the mission have carried out an important process
 > - Bogdani, J. e N. Aleotti. “Hellenistic pottery from Çuka e Ajtoit (Konispoli, Albania): old and new excavations, old and new methods”, in _Proceedings of the 6th IARPotHP Conference, October 2023, 9th – 12th, Catania-Syracuse, Italy_, 561-576.
 > - Bogdani, J. e F. D'Ambola. “Divinità ai margini. Culti liminali e pratiche rituali nell'Epiro settentrionale”, in the proceedings of the conference _Culti e rituali in grotta: forme e materiali dal Mediterraneo tardoantico_, Rome, 9-10 September 2024.
 > - Bogdani, J. e A. Meta. “Kestria: an Epirote centre. New archaeological research in Çuka e Ajtoit (Konispol, Albania)”. Iliria.
+> - D'Ambola, F. “Per una rilettura dei riti di passaggio nella Grecia nord-occidentale di età ellenistica: evidenze e limiti interpretativi”, in _Atti del XIII Seminario della Scuola di Dottorato in Archeologia_. Scienze dell'Antichità, Seminari. Roma: Quasar.
 
 ---
 
@@ -117,6 +118,8 @@ Over the years, the members of the mission have carried out an important process
   - Nadia Aleotti, “Leggere il quasi invisibile: il contributo della cultura materiale allo studio dei paesaggi fortificati dell'Epiro settentrionale”
   - Nevila Molla, “Urban and rural: defence models in Byzantine Butrint and Çuka e Ajtoit”  
   [https://lad-sapienza.it/en/notizie/2026-02-04-far-from-the-city/](https://lad-sapienza.it/en/notizie/2026-02-04-far-from-the-city/)
+- _Il Confine: Definire, Attraversare, Superare i Limiti_. 13th Seminar of the Doctoral School in Archaeology, Sapienza University of Rome, 9-11 February 2026.
+  - Francesca D'Ambola, “Attraversare il confine: riflessioni sui riti di passaggio nell'Epiro ellenistico”
 - School of Specialisation in Archaeological Heritage, University of Bologna. Online seminar, 4 February 2026.
   - Julian Bogdani, “Oltre la città: l'abitato fortificato di Çuka e Ajtoit, in Cestrine”  
   [https://lad-sapienza.it/en/notizie/2026-01-22-oltre-la-citta-seminario-spec-unibo/](https://lad-sapienza.it/en/notizie/2026-01-22-oltre-la-citta-seminario-spec-unibo/)
