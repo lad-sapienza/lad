@@ -112,6 +112,7 @@ const ricercaCollection = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    navTitle: z.string().optional(), // short label for section menus
     description: z.string(),
     order: z.number().optional(),
     date: z.preprocess(

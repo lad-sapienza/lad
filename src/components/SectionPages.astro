@@ -1,0 +1,72 @@
+---
+// Menu of a research entry that has sub-pages (e.g. the Çuka e Ajtoit mission).
+// It is built from the files: any `<root>/<page>/index.md` shows up by itself.
+// Pages are sorted by `order`; those under `campagne/` are listed newest first.
+import { getCollection } from "astro:content"
+import { splitLocaleId, slugFromRest, type Locale } from "@user/utils/i18n"
+
+interface Props {
+  /** Slug of the current page */
+  slug: string
+  locale: Locale
+}
+
+const { slug, locale } = Astro.props
+const root = slug.split("/")[0]
+
+const pages = (await getCollection("ricerca"))
+  .map((entry) => {
+    const { locale: entryLocale, rest } = splitLocaleId(entry.id)
+    return { entry, locale: entryLocale, slug: slugFromRest(rest) }
+  })
+  .filter((p) => p.locale === locale && p.slug.startsWith(`${root}/`))
+
+const isCampaign = (p: { slug: string }) => p.slug.startsWith(`${root}/campagne/`)
+const sections = pages
+  .filter((p) => !isCampaign(p))
+  .sort((a, b) => (a.entry.data.order ?? 0) - (b.entry.data.order ?? 0))
+const campaigns = pages.filter(isCampaign).sort((a, b) => b.slug.localeCompare(a.slug))
+
+const STRINGS = {
+  it: { label: "Pagine della sezione", overview: "Presentazione", campaigns: "Campagne", latest: "Ultima campagna" },
+  en: { label: "Pages in this section", overview: "Overview", campaigns: "Seasons", latest: "Latest season" },
+} as const
+const t = STRINGS[locale]
+const href = (s: string) => `/${locale}/ricerca/${s}/`
+const current = (s: string) => (s === slug ? "page" : undefined)
+const latest = slug === root ? campaigns[0] : undefined
+---
+
+{
+  pages.length > 0 && (
+    <nav class="lad-section-nav d-print-none" aria-label={t.label}>
+      <ul>
+        <li>
+          <a href={href(root)} aria-current={current(root)}>{t.overview}</a>
+        </li>
+        {sections.map((p) => (
+          <li>
+            <a href={href(p.slug)} aria-current={current(p.slug)}>{p.entry.data.navTitle ?? p.entry.data.title}</a>
+          </li>
+        ))}
+      </ul>
+      {campaigns.length > 0 && (
+        <ul>
+          <li class="lad-section-nav__label">{t.campaigns}</li>
+          {campaigns.map((p) => (
+            <li>
+              <a href={href(p.slug)} aria-current={current(p.slug)}>{p.entry.data.navTitle ?? p.entry.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </nav>
+  )
+}
+{
+  latest && (
+    <p class="lad-section-latest">
+      <strong>{t.latest}:</strong> <a href={href(latest.slug)}>{latest.entry.data.navTitle}</a>. {latest.entry.data.description}
+    </p>
+  )
+}

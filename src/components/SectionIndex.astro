@@ -20,7 +20,11 @@ if (!allowedCollections.includes(collection as AllowedCollection)) {
   throw new Error(`Invalid collection: ${collection}`);
 }
 const allArticles = await getCollection(collection as AllowedCollection)
-const articles = allArticles.filter(a => splitLocaleId(a.id).locale === locale)
+// Nested entries ("parent/page") are reached from their parent, not listed here.
+const articles = allArticles.filter(a => {
+  const { locale: entryLocale, rest } = splitLocaleId(a.id)
+  return entryLocale === locale && !slugFromRest(rest).includes("/")
+})
 const sortedArticles = articles.sort((a, b) => {
   if (a.data.pinned && !b.data.pinned) return -1
   if (!a.data.pinned && b.data.pinned) return 1

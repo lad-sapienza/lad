@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro"
 import { getCollection, render } from "astro:content"
 import Gallery from "@lad-sapienza/scms-core/components/Gallery/Gallery.astro"
 import ShareButtons from "./ShareButtons.jsx"
+import SectionPages from "./SectionPages.astro"
 import { splitLocaleId, slugFromRest, type Locale } from "@user/utils/i18n"
 
 interface Props {
@@ -46,8 +47,20 @@ const STRINGS = {
 } as const
 const t = STRINGS[locale]
 const sectionLabel = SECTION_LABELS[collection as AllowedCollection][locale]
-const backHref = `/${locale}/${collection}/`
-const backLabel = locale === "en" ? `${t.back} ${sectionLabel} page` : `${t.back} ${sectionLabel}`
+// A nested entry ("parent/page") links back to its parent, not to the collection index.
+const parentSlug = slug.includes("/") ? slug.split("/")[0] : undefined
+const parent = parentSlug
+  ? articles.find((a) => {
+      const { locale: entryLocale, rest } = splitLocaleId(a.id)
+      return entryLocale === locale && slugFromRest(rest) === parentSlug
+    })
+  : undefined
+const parentLabel = parent && "navTitle" in parent.data ? parent.data.navTitle : parent?.data.title
+const backHref = parent ? `/${locale}/${collection}/${parentSlug}/` : `/${locale}/${collection}/`
+const backText = parentLabel ?? sectionLabel
+const backLabel = parent
+  ? `${locale === "en" ? "Back to" : "Torna a"} ${backText}`
+  : locale === "en" ? `${t.back} ${sectionLabel} page` : `${t.back} ${sectionLabel}`
 const dateLocale = locale === "en" ? "en-GB" : "it-IT"
 const publishedDate = entry.data.date
   ? new Date(entry.data.date).toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric" })
@@ -62,7 +75,7 @@ const publishedDate = entry.data.date
 >
   <article class="lad-article" data-locale={locale}>
     <p class="lad-kicker">
-      <a href={backHref} title={backLabel}>← {sectionLabel}</a>
+      <a href={backHref} title={backLabel}>← {backText}</a>
     </p>
     <h1 class="lad-title">{entry.data.title}</h1>
 
@@ -92,6 +105,8 @@ const publishedDate = entry.data.date
         </figure>
       )
     }
+
+    {collection === "ricerca" && <SectionPages slug={slug} locale={locale} />}
 
     <div class="lad-article__body">
       <Content />
