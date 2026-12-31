@@ -1,0 +1,121 @@
+---
+title: "From research question to bibliography: Claude, Zenon and Zotero"
+author: Julian Bogdani
+tags: [bibliography, Zenon, Zotero, MCP, LLM, artificial intelligence, assistants, archaeology, Butrint, open source]
+img: ricerca-bibliografica-con-claude.webp
+date: 2026-12-31
+inhome: true
+description: "At LAD we are trying out two tools that connect Claude to bibliographic catalogues and to a researcher's own Zotero library. We start from a real question, show requests and results, and explain how the tools are built, why access is restricted and how to ask to try them."
+---
+
+Anyone studying a site knows the routine. You search one catalogue, then another, copy the references, open Zotero to see what you already have and what is missing, and end up with ten browser tabs and two duplicates.
+
+We started from a question of this kind: **what has been published recently on the pottery of Butrint, and how much of it is already in our library?** The first half is answered by a catalogue, the second by our group library on Zotero. We wanted to ask both in the same conversation.
+
+To do so we are trying out two tools that connect Claude, Anthropic's assistant, to our sources through the *Model Context Protocol* (MCP):
+
+- **ricerca.lad-sapienza.it** searches Zenon, the catalogue of the German Archaeological Institute (DAI), and other catalogues and repositories;
+- **zotero.lad-sapienza.it** works on the user's own Zotero library, personal or shared.
+
+## Why access is restricted
+
+Neither address is open to everyone, for different reasons.
+
+The **Zotero** tool reaches into personal and group libraries. Each person signs in with their own Zotero account, has their own index and needs a password to connect the first time. A person's library stays visible to that person only.
+
+The **search** tool only uses public data, but its queries leave from our server towards catalogues that others maintain. It is a small machine, with a request limit shared by everybody, and we do not want it to become an anonymous relay for anyone. So the full address is private and we give it to those who ask.
+
+Both are also still on trial.
+
+## Four requests and their results
+
+The answers below come from queries run on 31 December 2026. We have shortened them and put them into tables; the assistant's wording changes from one time to the next, and catalogues are updated.
+
+### 1. What has come out?
+
+> "Search Zenon for works on the pottery of Butrint published since 2010, newest first."
+
+Claude queries Zenon for "Butrint pottery". The first eight results:
+
+| Year | Author | Title | Where |
+|---|---|---|---|
+| 2026 | Giorgi | [Butrinto Cento, 1924-2024](https://zenon.dainst.org/Record/003122095) | Access archaeology |
+| 2022 | Aleotti | [Hellenistic "Corinthian type B" Amphorae from Butrint](https://zenon.dainst.org/Record/003102994) | Manufacturers and markets, 411-425 |
+| 2020 | Aleotti | [Hellenistic Pottery from Butrint (Albania). New Data from the Butrint Roman Forum Excavations](https://zenon.dainst.org/Record/002057474) | Exploring the neighborhood, 401-413 |
+| 2020 | Lima | [The Late Bronze Age Pottery from Mursi, Albania](https://zenon.dainst.org/Record/002062314) | Butrint, 245-265 |
+| 2020 | Aleotti | [The Hellenistic Pottery from Mursi, Albania](https://zenon.dainst.org/Record/002062321) | Butrint, 266-273 |
+| 2019 | Reynolds | [Butrint 6, vol. 3. The Roman and late antique pottery from the Vrina Plain Excavations](https://zenon.dainst.org/Record/001580211) | Butrint archaeological monographs 6 |
+| 2017 | Aleotti | [Rhodian Amphoras from Butrint (Albania)](https://zenon.dainst.org/Record/001544730) | Journal of Hellenistic pottery and material culture 2, 3-19 |
+| 2014 | Çondi | [Hellenistic Pottery from Butrint](https://zenon.dainst.org/Record/001486480) | Proceedings of the meeting on Hellenistic pottery (Ioannina 2009), 116 |
+
+Every title links to the catalogue record: that is where you check it.
+
+### 2. What do we already have?
+
+> "Which of these titles are already in the Epirus group library on Zotero?"
+
+| Title | In the library |
+|---|---|
+| Butrinto Cento, 1924-2024 | yes |
+| Hellenistic "Corinthian type B" Amphorae from Butrint | yes |
+| The Late Bronze Age Pottery from Mursi | yes |
+| Butrint 6, vol. 3 | yes |
+| Hellenistic Pottery from Butrint. New Data… | not found |
+| The Hellenistic Pottery from Mursi | not found |
+| Rhodian Amphoras from Butrint | not found |
+| Çondi, Hellenistic Pottery from Butrint | not found |
+
+Half and half. This is where the two tools work together: the list comes from the first, the comparison is done by the second. "Not found" means that a title search returned nothing, and it is worth a look before adding anything: a title may be recorded in a different form.
+
+### 3. What if I don't know the right words?
+
+> "Nella libreria Epirus, cosa abbiamo sulla ceramica di Butrinto, sulla produzione locale e sulle importazioni di anfore?"
+> *(What does the Epirus library hold on Butrint pottery, local production and amphora imports? Asked in Italian.)*
+
+This time the search is **semantic**: it looks for meaning, not only for words. Among the first results:
+
+- *Contatti commerciali nel basso Ionio tra l'età ellenistica e l'età imperiale: i dati delle anfore da Butrinto*
+- *Indicatori di produzione artigianale a Phoinike in età ellenistico-romana*
+- *Contenitori da trasporto da Hadrianopolis (Sofratikë-AL)*
+- *Aspetti economico-produttivi di Phoinike e del suo territorio in età ellenistica attraverso lo studio dei reperti ceramici*
+
+The second, third and fourth do not mention Butrint in the title: they deal with nearby sites and related themes. That helps to widen the view, but it also means that not everything listed is relevant: the same answer included works on amphorae from Picenum and on cave cults.
+
+### 4. Taking it away
+
+> "Export Aleotti's article on Rhodian amphorae as RIS."
+
+```text
+TY  - JOUR
+TI  - Rhodian Amphoras from Butrint (Albania) : Dating, Contexts and Trade
+AU  - Aleotti, Nadia
+T2  - Journal of Hellenistic pottery and material culture
+VL  - 2
+PY  - 2017
+SP  - 3
+EP  - 19
+UR  - https://zenon.dainst.org/Record/001544730
+ER  -
+```
+
+(Main fields only.) The RIS file, like BibTeX, can be imported into Zotero: we did, and the Epirus library now has one missing title fewer.
+
+## How they are built
+
+Both run in Docker containers on a virtual machine of our infrastructure on the GARR cloud, behind a proxy that handles certificates and access control.
+
+**Search.** It builds on [dao-paper-search](https://github.com/leiverkus/dao-paper-search-mcp), free software by P. Leiverkus, which gives access to OpenAlex, Crossref, PropylaeumDOK, OpenEdition, IxTheo and the publications of the Israel Antiquities Authority, among others. At LAD we made it reachable over the network and added, for Zenon, search by title, author and subject, paging through all results, the full record and export. We also fixed two flaws that bothered us: volumes of a series all showing the same title, and articles exported without the name of the journal.
+
+**Zotero.** This is [Zoteus](https://github.com/oscardvs/zoteus), third-party software that we installed and configured. The index for semantic search is computed on our server with a multilingual model, and permanent deletion is switched off.
+
+**Bear in mind.** The texts the assistant reads in order to answer, titles, abstracts and also the notes in your library, reach the model provider. Do not connect what you cannot share. And while the results come from the catalogues, the summaries and choices are the assistant's: check them. None of these tools reads a book for you.
+
+**What we would like to do next.**
+
+- Offer the Zenon features to the original project, so that it maintains them and people who do not go through us benefit too.
+- Give each person their own address for the search tool.
+- Consider depositing data and publications in Zenodo, which for now can only be searched.
+
+## Would you like to try them?
+
+You need a Claude account that lets you add custom connectors; for the Zotero part, also a zotero.org account with a synced library. Write to us at [julian.bogdani@uniroma1.it](mailto:julian.bogdani@uniroma1.it) telling us in a couple of lines what you work on, and we will send you instructions. In return we ask you to tell us what works, what does not and what you miss.
